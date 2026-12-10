@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="kue04：从噪声里，拾起有用的东西">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16424d"/>
+      <stop offset="0.55" stop-color="#0e2a33"/>
+      <stop offset="1" stop-color="#081419"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.74" cy="0.18" r="0.55">
+      <stop offset="0" stop-color="#7fd3d3" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#7fd3d3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.08" cy="1" r="0.6">
+      <stop offset="0" stop-color="#6a6fd6" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#6a6fd6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bed" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#cfeef0" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#cfeef0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nacre" x1="0" y1="0" x2="1" y2="0.35" spreadMethod="reflect">
+      <stop offset="0" stop-color="#f7cfe0"/>
+      <stop offset="0.25" stop-color="#d4d2fa"/>
+      <stop offset="0.5" stop-color="#bfeaf0"/>
+      <stop offset="0.75" stop-color="#d2f1d9"/>
+      <stop offset="1" stop-color="#f5e1c2"/>
+      <animate attributeName="x1" values="0;0.6;0" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="1;1.6;1" dur="9s" repeatCount="indefinite"/>
+    </linearGradient>
+    <radialGradient id="pearlBody" cx="0.5" cy="0.5" r="0.5" fx="0.36" fy="0.3">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#eef3f6"/>
+      <stop offset="0.8" stop-color="#c9d9e3"/>
+      <stop offset="1" stop-color="#8fa9b8"/>
+    </radialGradient>
+    <linearGradient id="pearlIris" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6bcd6"/>
+      <stop offset="0.35" stop-color="#c9c7ff"/>
+      <stop offset="0.65" stop-color="#a9e6ec"/>
+      <stop offset="1" stop-color="#f3dcb4"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="haze" x="-20%" y="-100%" width="140%" height="300%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <g id="pearl">
+      <circle r="16" fill="#cfeef0" opacity="0.28" filter="url(#soft)"/>
+      <circle r="10" fill="url(#pearlBody)"/>
+      <circle r="10" fill="url(#pearlIris)" opacity="0.38" style="mix-blend-mode:multiply"/>
+      <ellipse cx="-3.4" cy="-3.8" rx="3.2" ry="2.2" fill="#fff" opacity="0.9"/>
+    </g>
+    <clipPath id="frame"><rect width="1280" height="400" rx="22"/></clipPath>
+  </defs>
+
+  <style>
+    .ink { fill: none; stroke: url(#nacre); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round;
+           stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.3s cubic-bezier(.6,.05,.2,1) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .rise { opacity: 0; animation: rise 1s ease-out forwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .cjk { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif; }
+    .sans { font-family: -apple-system, "Segoe UI", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    .noise { fill: #6f98a0; font-size: 15px; opacity: 0; }
+    .fl { animation-name: fallL; animation-timing-function: linear; animation-iteration-count: infinite; }
+    .fr { animation-name: fallR; animation-timing-function: linear; animation-iteration-count: infinite; }
+    @keyframes fallL { 0% { transform: translate(0,0); opacity: 0; } 10% { opacity: .75; }
+      60% { transform: translate(0,204px); opacity: .75; } 70% { transform: translate(-30px,186px); opacity: 0; } 100% { transform: translate(-30px,186px); opacity: 0; } }
+    @keyframes fallR { 0% { transform: translate(0,0); opacity: 0; } 10% { opacity: .75; }
+      60% { transform: translate(0,204px); opacity: .75; } 70% { transform: translate(30px,186px); opacity: 0; } 100% { transform: translate(30px,186px); opacity: 0; } }
+    .good { fill: #f2fafa; font-size: 16px; font-weight: 600; opacity: 0; animation: passT 10.4s linear infinite; }
+    @keyframes passT { 0% { transform: translate(0,0); opacity: 0; } 10% { opacity: 1; }
+      58% { transform: translate(0,204px); opacity: 1; } 63% { transform: translate(0,214px); opacity: 0; } 100% { transform: translate(0,214px); opacity: 0; } }
+    .drop { opacity: 0; transform-box: fill-box; transform-origin: center; animation: passP 10.4s cubic-bezier(.4,0,.6,1) infinite; }
+    @keyframes passP { 0%, 58% { opacity: 0; transform: translateY(0) scale(.3); }
+      63% { opacity: 1; transform: translateY(0) scale(1); } 78% { transform: translateY(92px) scale(1); }
+      90% { opacity: 1; transform: translateY(92px) scale(1); } 100% { opacity: 0; transform: translateY(92px) scale(1); } }
+    .ripple { fill: none; stroke: #cfeef0; stroke-width: 1.2; transform-box: fill-box; transform-origin: center;
+              animation: ripple 5s ease-out infinite; opacity: 0; }
+    @keyframes ripple { 0% { transform: scale(.2); opacity: .5; } 100% { transform: scale(1.6); opacity: 0; } }
+    .sieve { stroke-dasharray: 2 9; animation: flow 3s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -44; } }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: .55; } }
+    .zero-pearl { opacity: 0; animation: rise .9s ease-out 1.9s forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .ink { stroke-dashoffset: 0; } .rise, .zero-pearl { opacity: 1; }
+    }
+  </style>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="400" fill="url(#sea)"/>
+    <rect width="1280" height="400" fill="url(#glowA)"/>
+    <rect width="1280" height="400" fill="url(#glowB)"/>
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1.5">
+      <circle cx="952" cy="336" r="120"/><circle cx="952" cy="336" r="200"/>
+      <circle cx="952" cy="336" r="290"/><circle cx="952" cy="336" r="390"/>
+    </g>
+
+    <!-- 左侧：状态、字标、标语 -->
+    <g class="rise" style="animation-delay:.1s">
+      <circle class="pulse" cx="94" cy="73" r="4.5" fill="#bfeaf0"/>
+      <text x="108" y="78" class="code" font-size="14" fill="#7fa6ad">currently building 拾贝 v0.4</text>
+    </g>
+
+    <g transform="translate(88 214)">
+      <path class="ink" pathLength="1" style="animation-delay:.2s" d="M0 -120 V0 M48 -80 L6 -36 M18 -48 L52 0"/>
+      <path class="ink" pathLength="1" style="animation-delay:.45s" d="M82 -80 V-32 A30 30 0 0 0 142 -32 M142 -80 V0"/>
+      <path class="ink" pathLength="1" style="animation-delay:.7s" d="M172 -40 H234 A31 40 0 1 0 222.9 -9.4"/>
+      <path class="ink" pathLength="1" style="animation-delay:.95s" d="M296 -120 A30 60 0 1 1 296 0 A30 60 0 1 1 296 -120"/>
+      <path class="ink" pathLength="1" style="animation-delay:1.2s" d="M390 0 V-120 L346 -36 H410"/>
+      <g transform="translate(296 -60)"><g class="zero-pearl">
+        <g class="pulse"><circle r="24" fill="#cfeef0" opacity="0.25" filter="url(#soft)"/></g>
+        <use href="#pearl" xlink:href="#pearl" transform="scale(1.35)"/>
+      </g></g>
+    </g>
+
+    <text x="88" y="280" class="cjk rise" style="animation-delay:1.5s" font-size="29" letter-spacing="3" fill="#e8f4f4">从噪声里，拾起有用的东西。</text>
+    <text x="88" y="316" class="sans rise" style="animation-delay:1.75s" font-size="17" fill="#8db0b6">I build LLM apps that show their work: RAG, agents, and small sharp tools.</text>
+
+    <!-- 右侧：噪声落下，筛网只放过有用的 -->
+    <g class="cjk" text-anchor="middle">
+      <text class="noise fl" x="722"  y="24" style="animation-duration:8.2s;animation-delay:-1s">热搜第一</text>
+      <text class="noise fr" x="862"  y="24" style="animation-duration:7.4s;animation-delay:-3.1s">限时 9.9</text>
+      <text class="noise fl code" x="1012" y="24" style="animation-duration:9.1s;animation-delay:-5.2s">lorem ipsum</text>
+      <text class="noise fr code" x="1132" y="24" style="animation-duration:6.8s;animation-delay:-.6s">404</text>
+      <text class="noise fl" x="782"  y="24" style="animation-duration:7.9s;animation-delay:-6.3s">震惊！</text>
+      <text class="noise fr" x="942"  y="24" style="animation-duration:8.6s;animation-delay:-2.2s">点击就送</text>
+      <text class="noise fr code" x="1182" y="24" style="animation-duration:7.1s;animation-delay:-4.4s">null</text>
+      <text class="noise fl code" x="704"  y="24" style="animation-duration:9.4s;animation-delay:-7.7s">&lt;div&gt;</text>
+      <text class="noise fr" x="1062" y="24" style="animation-duration:8s;animation-delay:-1.5s">猜你喜欢</text>
+      <text class="noise fl code" x="832"  y="24" style="animation-duration:7.6s;animation-delay:-5.9s">buy now</text>
+      <text class="noise fr" x="992"  y="24" style="animation-duration:9.8s;animation-delay:-8.4s">转发有好运</text>
+      <text class="noise fr code" x="1152" y="24" style="animation-duration:6.9s;animation-delay:-3.7s">spam</text>
+      <text class="noise fl" x="752"  y="24" style="animation-duration:10.2s;animation-delay:-9.1s">AI 一键暴富</text>
+      <text class="noise fl code" x="902"  y="24" style="animation-duration:7.2s;animation-delay:-6.8s">TODO</text>
+      <text class="noise fr" x="1102" y="24" style="animation-duration:8.8s;animation-delay:-.2s">已读不回</text>
+      <text class="noise fl code" x="962"  y="24" style="animation-duration:9.5s;animation-delay:-4.9s">clickbait</text>
+
+      <text class="good" x="882"  y="24" style="animation-delay:0s">好提示词</text>
+      <text class="good" x="1062" y="24" style="animation-delay:-2.6s">一篇论文</text>
+      <text class="good" x="772"  y="24" style="animation-delay:-5.2s">真实数据</text>
+      <text class="good" x="1002" y="24" style="animation-delay:-7.8s">一个好问题</text>
+    </g>
+
+    <!-- 筛网 -->
+    <path d="M690 240 Q950 262 1210 240" fill="none" stroke="#bfeaf0" stroke-opacity="0.35" stroke-width="6" filter="url(#haze)"/>
+    <path class="sieve" d="M690 240 Q950 262 1210 240" fill="none" stroke="#d9f3f4" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="1210" y="272" text-anchor="end" class="code" font-size="12.5" fill="#5f8c94">sieve: relevance ≥ 0.92</text>
+
+    <!-- 穿过筛网的，变成珍珠落下 -->
+    <g transform="translate(882 244)"><use class="drop" href="#pearl" xlink:href="#pearl" style="animation-delay:0s"/></g>
+    <g transform="translate(1062 244)"><use class="drop" href="#pearl" xlink:href="#pearl" style="animation-delay:-2.6s"/></g>
+    <g transform="translate(772 244)"><use class="drop" href="#pearl" xlink:href="#pearl" style="animation-delay:-5.2s"/></g>
+    <g transform="translate(1002 244)"><use class="drop" href="#pearl" xlink:href="#pearl" style="animation-delay:-7.8s"/></g>
+
+    <!-- 海床上留下的 -->
+    <ellipse cx="952" cy="348" rx="150" ry="20" fill="url(#bed)"/>
+    <circle class="ripple" cx="952" cy="338" r="60"/>
+    <circle class="ripple" cx="952" cy="338" r="60" style="animation-delay:-2.5s"/>
+    <g transform="translate(902 340) scale(.9)"><use href="#pearl" xlink:href="#pearl"/></g>
+    <g transform="translate(927 333) scale(1.2)"><use href="#pearl" xlink:href="#pearl"/></g>
+    <g transform="translate(954 341) scale(.8)"><use href="#pearl" xlink:href="#pearl"/></g>
+    <g transform="translate(980 335) scale(1.05)"><use href="#pearl" xlink:href="#pearl"/></g>
+    <g transform="translate(1006 342) scale(.7)"><use href="#pearl" xlink:href="#pearl"/></g>
+    <text x="1210" y="376" text-anchor="end" class="code" font-size="12.5" fill="#5f8c94">1,024 in, 5 kept</text>
+
+    <rect x="0.75" y="0.75" width="1278.5" height="398.5" rx="21.5" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+  </g>
+</svg>
